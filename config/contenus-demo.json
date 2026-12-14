@@ -1,0 +1,680 @@
+{
+  "version": 1,
+  "texts": {
+    "welcomeNote": "Aucun nom demandé. Gardez cette page ouverte, les questions apparaîtront ici.",
+    "waitingLook": "Levez les yeux vers la scène",
+    "waitingNext": "La prochaine question apparaîtra ici",
+    "mailQuestion": "Ce mail vous paraît-il fiable ?",
+    "waitAfterMail": "En attente du prochain mail",
+    "waitAfterLastMail": "En attente de la correction",
+    "waitAfterPoll": "Vote clos. Levez les yeux vers la scène.",
+    "contactFallback": "Adressez-vous à votre support informatique habituel",
+    "thanks": "Merci de votre participation à « Et si c’était vous ? ».",
+    "cardTitle": "Mon premier geste",
+    "insufficient": "Pas assez de réponses pour un résultat collectif"
+  },
+  "mails": [
+    {
+      "id": "01",
+      "mailbox": "louis",
+      "mailboxLabel": "Boîte Gmail de Louis",
+      "dateLabel": "Lun. 08:04",
+      "known": "Louis a demandé la facture de la chambre 214 à la réception. Elle figure dans son espace habituel.",
+      "fromName": "Accueil de l’hôtel des Rives",
+      "fromAddress": "accueil@hotel-rives.example",
+      "subject": "Votre facture de séjour",
+      "shortSubject": "Votre facture de séjour",
+      "body": "Bonjour Louis, la facture de la chambre 214 est disponible dans votre espace client. Le séjour a déjà été réglé. Bonne journée, la réception.",
+      "verdict": "fiable",
+      "correction": "Le séjour et la facture sont confirmés. Louis peut retrouver la facture dans son espace habituel.",
+      "clue": "La facture demandée figure dans l’espace habituel de Louis.",
+      "durationSec": 45
+    },
+    {
+      "id": "02",
+      "mailbox": "louis",
+      "mailboxLabel": "Boîte Gmail de Louis",
+      "dateLabel": "Lun. 08:26",
+      "known": "Le planning de l’équipe, ouvert séparément, indique la salle Pinède.",
+      "fromName": "Nora, équipe projet",
+      "fromAddress": "nora@atelier-orme.example",
+      "subject": "On change de salle",
+      "shortSubject": "On change de salle",
+      "body": "Bonjour, petit changement pour le point de 10 h. On se retrouve en salle Pinède, juste à côté de l’accueil. J’apporte les plans. Nora",
+      "verdict": "fiable",
+      "correction": "Le changement figure dans le planning de l’équipe. Une modification de dernière minute peut être légitime.",
+      "clue": "Le planning de l’équipe, consulté séparément, confirme la salle Pinède.",
+      "durationSec": 45
+    },
+    {
+      "id": "03",
+      "mailbox": "louis",
+      "mailboxLabel": "Boîte Gmail de Louis",
+      "dateLabel": "Lun. 09:02",
+      "known": "Le contact enregistré est contact@cabinet-alto.example. Le secrétariat a confirmé le créneau par téléphone.",
+      "fromName": "M. X, cabinet Alto",
+      "fromAddress": "contact@cabinet-alto.example",
+      "subject": "Notre rendez-vous de jeudi",
+      "shortSubject": "Notre rendez-vous de jeudi",
+      "body": "Bonjour Louis, je te confirme notre rendez-vous jeudi à 9 h 30. Nous reprendrons ensemble les deux points de ton dossier. À jeudi, M. X",
+      "verdict": "fiable",
+      "correction": "Le cabinet a confirmé le créneau par un autre canal. Garder cette adresse comme repère pour le mail suivant.",
+      "clue": "Adresse identique au contact enregistré, créneau confirmé par téléphone.",
+      "durationSec": 45
+    },
+    {
+      "id": "04",
+      "mailbox": "louis",
+      "mailboxLabel": "Boîte Gmail de Louis",
+      "dateLabel": "Lun. 09:17",
+      "known": "Le contact enregistré est contact@cabinet-alto.example. Le rendez-vous figure déjà dans l’agenda de Louis.",
+      "fromName": "M. X, cabinet Alto",
+      "fromAddress": "contact@cabinet-aIto.example",
+      "subject": "Invitation pour jeudi à 9 h 30",
+      "shortSubject": "Invitation pour jeudi à 9 h 30",
+      "body": "Bonjour Louis, voici l’invitation pour notre rendez-vous de jeudi à 9 h 30. L’horaire est inchangé. À jeudi, M. X",
+      "verdict": "non_fiable",
+      "correction": "Dans « aIto », le I majuscule remplace le l minuscule de « alto ». Le rendez-vous est réel, l’invitation est fausse. Rappeler le cabinet au numéro connu.",
+      "clue": "Dans « aIto », un I majuscule remplace le l minuscule de « alto ».",
+      "durationSec": 45
+    },
+    {
+      "id": "05",
+      "mailbox": "louis",
+      "mailboxLabel": "Boîte Gmail de Louis",
+      "dateLabel": "Lun. 10:48",
+      "known": "Louis vient de lire la même information dans le suivi interne de la commande 42.",
+      "fromName": "Service achats",
+      "fromAddress": "achats@atelier-orme.example",
+      "subject": "Livraison décalée",
+      "shortSubject": "Livraison décalée",
+      "body": "Bonjour Louis, le transporteur livrera les 12 panneaux mercredi matin au lieu de mardi. Nous avons réservé le quai 2. L’équipe achats",
+      "verdict": "fiable",
+      "correction": "Le suivi interne confirme la nouvelle date et le contenu de la commande.",
+      "clue": "Le suivi interne de la commande 42 confirme la nouvelle date.",
+      "durationSec": 45
+    },
+    {
+      "id": "06",
+      "mailbox": "louis",
+      "mailboxLabel": "Boîte Gmail de Louis",
+      "dateLabel": "Lun. 11:35",
+      "known": "Une annonce identique est visible sur la page d’état interne consultée par Louis.",
+      "fromName": "Assistance informatique",
+      "fromAddress": "support@atelier-orme.example",
+      "subject": "Maintenance à la pause déjeuner",
+      "shortSubject": "Maintenance à la pause déjeuner",
+      "body": "Bonjour, entre 12 h 30 et 13 h, le planning sera accessible en lecture seule. Vous pourrez de nouveau le modifier cet après-midi. L’équipe informatique",
+      "verdict": "fiable",
+      "correction": "L’annonce est vérifiable sur un canal interne distinct. Elle ne demande aucun secret.",
+      "clue": "Annonce vérifiable sur la page d’état interne, aucun secret demandé.",
+      "durationSec": 45
+    },
+    {
+      "id": "07",
+      "mailbox": "louis",
+      "mailboxLabel": "Boîte Gmail de Louis",
+      "dateLabel": "Lun. 14:06",
+      "known": "Le départ en impression à 16 h a été fixé en réunion. La version 3 est déjà dans le dossier partagé de l’équipe.",
+      "fromName": "Nora, équipe projet",
+      "fromAddress": "nora@atelier-orme.example",
+      "subject": "URGENT — épreuve avant 16 h",
+      "shortSubject": "URGENT — épreuve avant 16 h",
+      "body": "Louis, l’imprimeur attend notre réponse avant 16 h. Peux-tu relire le titre de la version 3 dans le dossier habituel ? Je passe te voir à 15 h. Nora",
+      "verdict": "fiable",
+      "correction": "L’échéance était prévue et la version est vérifiable. Le mot « urgent » mérite attention, mais ne suffit pas pour conclure.",
+      "clue": "Échéance fixée en réunion et version 3 vérifiable dans le dossier partagé.",
+      "durationSec": 45
+    },
+    {
+      "id": "08",
+      "mailbox": "camille",
+      "mailboxLabel": "Boîte Gmail de Camille, cliente",
+      "dateLabel": "Lun. 16:40",
+      "known": "Camille vient de fixer la visite avec Louis au téléphone. Son agenda indique mercredi à 14 h, entrée nord.",
+      "fromName": "Louis, Atelier Orme",
+      "fromAddress": "louis@atelier-orme.example",
+      "subject": "Visite de mercredi",
+      "shortSubject": "Visite de mercredi",
+      "body": "Bonjour Camille, comme convenu, je vous retrouve mercredi à 14 h à l’entrée nord. Le plan papier sera à l’accueil. Bonne fin de journée, Louis",
+      "verdict": "fiable",
+      "correction": "Le mail reprend un accord que Camille vient de confirmer de vive voix avec Louis.",
+      "clue": "Le mail reprend l’accord que Camille vient de confirmer de vive voix.",
+      "durationSec": 45
+    },
+    {
+      "id": "09",
+      "mailbox": "camille",
+      "mailboxLabel": "Boîte Gmail de Camille, cliente",
+      "dateLabel": "Mar. 08:12",
+      "known": "Camille n’a pas parlé à Louis ce matin. Au numéro habituel, l’accueil confirme que la visite est maintenue.",
+      "fromName": "Louis, Atelier Orme",
+      "fromAddress": "louis@atelier-orme.example",
+      "subject": "Visite de mercredi annulée",
+      "shortSubject": "Visite de mercredi annulée",
+      "body": "Bonjour Camille, comme convenu lors de notre appel de ce matin, la visite de mercredi est annulée. Je reviendrai vers vous pour une autre date. Louis",
+      "verdict": "non_fiable",
+      "correction": "L’appel évoqué n’a pas eu lieu et l’accueil confirme la visite. La vraie boîte de Louis est compromise. Faire vérifier et signaler le message.",
+      "clue": "L’appel évoqué n’a pas eu lieu et l’accueil confirme la visite.",
+      "durationSec": 45
+    },
+    {
+      "id": "10",
+      "mailbox": "louis",
+      "mailboxLabel": "Boîte Gmail de Louis",
+      "dateLabel": "Mar. 08:34",
+      "known": "Louis a déposé hier la demande V17. Le registre d’accueil consulté séparément confirme sa préparation.",
+      "fromName": "Accueil de l’Atelier Orme",
+      "fromAddress": "accueil@atelier-orme.example",
+      "subject": "Badge visiteur prêt",
+      "shortSubject": "Badge visiteur prêt",
+      "body": "Bonjour Louis, le badge correspondant à votre demande V17 est prêt. Vous pouvez le retirer au comptoir à partir de 9 h. L’accueil",
+      "verdict": "fiable",
+      "correction": "Le registre confirme la demande et son traitement. Louis peut passer au comptoir habituel.",
+      "clue": "Le registre d’accueil, consulté séparément, confirme la demande V17.",
+      "durationSec": 45
+    }
+  ],
+  "polls": [
+    {
+      "id": "accueil",
+      "kind": "trial",
+      "title": "Vote d’essai",
+      "question": "Ce matin, avez-vous lu un mail avant d’arriver au travail ?",
+      "options": [
+        {
+          "id": "oui",
+          "label": "Oui"
+        },
+        {
+          "id": "non",
+          "label": "Non"
+        },
+        {
+          "id": "passe",
+          "label": "Je passe"
+        }
+      ],
+      "durationSec": 60
+    },
+    {
+      "id": "pwd_format",
+      "kind": "habit",
+      "title": "Mots de passe · 1 sur 3",
+      "intro": "Ne saisissez jamais votre mot de passe. Nous parlons uniquement de vos habitudes.",
+      "question": "Quel format utilisez-vous le plus souvent ?",
+      "options": [
+        {
+          "id": "court",
+          "label": "Mot court modifié"
+        },
+        {
+          "id": "phrase",
+          "label": "Phrase longue"
+        },
+        {
+          "id": "outil",
+          "label": "Suite générée par un outil"
+        },
+        {
+          "id": "autre",
+          "label": "Autre format"
+        },
+        {
+          "id": "np",
+          "label": "Je préfère ne pas répondre",
+          "preferNot": true
+        }
+      ],
+      "durationSec": 60
+    },
+    {
+      "id": "pwd_storage",
+      "kind": "habit",
+      "title": "Mots de passe · 2 sur 3",
+      "intro": "Ne saisissez jamais votre mot de passe. Nous parlons uniquement de vos habitudes.",
+      "question": "Où gardez-vous principalement vos mots de passe ?",
+      "options": [
+        {
+          "id": "memoire",
+          "label": "De mémoire"
+        },
+        {
+          "id": "papier",
+          "label": "Sur papier"
+        },
+        {
+          "id": "note",
+          "label": "Dans une note ou un fichier"
+        },
+        {
+          "id": "gestionnaire",
+          "label": "Dans un gestionnaire"
+        },
+        {
+          "id": "np",
+          "label": "Je préfère ne pas répondre",
+          "preferNot": true
+        }
+      ],
+      "durationSec": 60
+    },
+    {
+      "id": "pwd_reuse",
+      "kind": "habit",
+      "title": "Mots de passe · 3 sur 3",
+      "intro": "Ne saisissez jamais votre mot de passe. Nous parlons uniquement de vos habitudes.",
+      "question": "Si un mot de passe était divulgué, combien de vos services seraient concernés ?",
+      "options": [
+        {
+          "id": "un",
+          "label": "Un seul"
+        },
+        {
+          "id": "plusieurs",
+          "label": "Plusieurs"
+        },
+        {
+          "id": "plupart",
+          "label": "La plupart"
+        },
+        {
+          "id": "nsp",
+          "label": "Je ne sais pas"
+        },
+        {
+          "id": "np",
+          "label": "Je préfère ne pas répondre",
+          "preferNot": true
+        }
+      ],
+      "durationSec": 60
+    },
+    {
+      "id": "rib_1",
+      "kind": "rib",
+      "title": "Votre décision",
+      "question": "Il est 11 h 52. La compta attend ma réponse. Quel est votre premier geste ?",
+      "options": [
+        {
+          "id": "A",
+          "label": "A — Je transmets le nouveau RIB pour règlement."
+        },
+        {
+          "id": "B",
+          "label": "B — Je demande une confirmation en répondant au mail."
+        },
+        {
+          "id": "C",
+          "label": "C — Je suspends le paiement et je rappelle le cabinet au numéro déjà enregistré."
+        }
+      ],
+      "durationSec": 90
+    },
+    {
+      "id": "rib_2",
+      "kind": "rib",
+      "title": "Votre décision",
+      "question": "Il est 11 h 52. La compta attend ma réponse. Quel est votre premier geste ?",
+      "options": [
+        {
+          "id": "A",
+          "label": "A — Je transmets le nouveau RIB pour règlement."
+        },
+        {
+          "id": "B",
+          "label": "B — Je demande une confirmation en répondant au mail."
+        },
+        {
+          "id": "C",
+          "label": "C — Je suspends le paiement et je rappelle le cabinet au numéro déjà enregistré."
+        }
+      ],
+      "durationSec": 90
+    }
+  ],
+  "rib": {
+    "rounds": [
+      "rib_1",
+      "rib_2"
+    ],
+    "labels": [
+      "Avant",
+      "Après"
+    ],
+    "answer": "C",
+    "correction": "Suspendre la demande, rappeler au numéro connu et suivre la procédure de validation interne. Si le paiement est déjà parti, prévenir immédiatement la comptabilité et la banque."
+  },
+  "gestures": [
+    "Un mot de passe long et différent pour chaque compte",
+    "Un gestionnaire approuvé",
+    "La double authentification"
+  ],
+  "timeline": [
+    {
+      "label": "J−90",
+      "text": "Dans le train, je protège mon écran."
+    },
+    {
+      "label": "J−88",
+      "text": "Je vérifie l’invitation auprès du cabinet par un autre canal."
+    },
+    {
+      "label": "J−60",
+      "text": "Je remplace le mot de passe compromis sur chaque compte concerné."
+    },
+    {
+      "label": "J−7",
+      "text": "Je rappelle le cabinet au numéro déjà connu."
+    },
+    {
+      "label": "Jour J",
+      "text": "Je vérifie qui a demandé le dépannage avant de donner accès au poste."
+    }
+  ],
+  "card": {
+    "work": [
+      "Verrouiller mon écran",
+      "Vérifier les demandes inhabituelles",
+      "Retrouver le contact de signalement"
+    ],
+    "home": [
+      "Activer la double authentification",
+      "Choisir un mot de passe unique",
+      "Installer un gestionnaire adapté"
+    ]
+  },
+  "conduct": [
+    {
+      "id": "accueil",
+      "time": "00:00",
+      "title": "Accueil — QR et ouverture de la salle",
+      "kind": "welcome",
+      "note": "Projeter le QR. Vérifier le compteur d’appareils actifs avant le vote d’essai."
+    },
+    {
+      "id": "vote_accueil",
+      "time": "00:02",
+      "title": "Vote d’essai ACCUEIL",
+      "kind": "vote",
+      "ref": "poll:accueil",
+      "revealable": true,
+      "note": "Laurent recueille deux réactions. Le test ne compte pas dans le quiz. Révéler seulement si souhaité."
+    },
+    {
+      "id": "videos_hacker",
+      "time": "00:15",
+      "title": "Deux vidéos du hacker",
+      "kind": "scene",
+      "screenMode": "black",
+      "cue": "Lancer la vidéo 1 puis la vidéo 2 depuis le poste de salle. Téléphones en attente. Sur scène : retour trois mois en arrière."
+    },
+    {
+      "id": "j90",
+      "time": "00:20",
+      "title": "J−90 — hôtel, TGV, restaurant",
+      "kind": "scene",
+      "screenMode": "black",
+      "cue": "Trois capsules : hôtel, TGV, restaurant. Louis prend les réactions au micro."
+    },
+    {
+      "id": "j90_agenda",
+      "time": "00:33",
+      "title": "J−90 — l’agenda de Louis",
+      "kind": "scene",
+      "screenMode": "neutral",
+      "screenLines": [
+        "Jeudi, 9 h 30 — M. X, expert-comptable"
+      ],
+      "cue": "L’agenda de Louis s’affiche sur la projection."
+    },
+    {
+      "id": "quiz_regle",
+      "time": "00:35",
+      "title": "J−88 — règle du quiz des dix mails",
+      "kind": "message",
+      "phoneTitle": "Dix mails, deux intrus",
+      "phoneLines": [
+        "Vous allez lire dix mails dans les boîtes Gmail de Louis et de Camille. Deux ne sont pas fiables. Pour chacun, choisissez le bouton vert ou le bouton rouge. Observez aussi les informations que le destinataire connaît déjà."
+      ],
+      "screenTitle": "Dix mails, deux intrus",
+      "screenLines": [
+        "Vous allez lire dix mails dans les boîtes Gmail de Louis et de Camille. Deux ne sont pas fiables.",
+        "Pour chacun, choisissez le bouton vert ou le bouton rouge. Observez aussi les informations que le destinataire connaît déjà."
+      ],
+      "note": "Louis annonce la règle. Ne pas imposer de quota de votes rouges."
+    },
+    {
+      "id": "mail_01",
+      "time": "00:36",
+      "title": "Mail 01 — Votre facture de séjour",
+      "kind": "vote",
+      "ref": "mail:01",
+      "note": "≈ 45 s de lecture et de vote, 15 s pour clôturer et passer au suivant."
+    },
+    {
+      "id": "mail_02",
+      "time": "00:37",
+      "title": "Mail 02 — On change de salle",
+      "kind": "vote",
+      "ref": "mail:02",
+      "note": "≈ 45 s de lecture et de vote, 15 s pour clôturer et passer au suivant."
+    },
+    {
+      "id": "mail_03",
+      "time": "00:38",
+      "title": "Mail 03 — Notre rendez-vous de jeudi",
+      "kind": "vote",
+      "ref": "mail:03",
+      "note": "≈ 45 s de lecture et de vote, 15 s pour clôturer et passer au suivant."
+    },
+    {
+      "id": "mail_04",
+      "time": "00:39",
+      "title": "Mail 04 — Invitation pour jeudi à 9 h 30",
+      "kind": "vote",
+      "ref": "mail:04",
+      "note": "≈ 45 s de lecture et de vote, 15 s pour clôturer et passer au suivant."
+    },
+    {
+      "id": "mail_05",
+      "time": "00:40",
+      "title": "Mail 05 — Livraison décalée",
+      "kind": "vote",
+      "ref": "mail:05",
+      "note": "≈ 45 s de lecture et de vote, 15 s pour clôturer et passer au suivant."
+    },
+    {
+      "id": "mail_06",
+      "time": "00:41",
+      "title": "Mail 06 — Maintenance à la pause déjeuner",
+      "kind": "vote",
+      "ref": "mail:06",
+      "note": "≈ 45 s de lecture et de vote, 15 s pour clôturer et passer au suivant."
+    },
+    {
+      "id": "mail_07",
+      "time": "00:42",
+      "title": "Mail 07 — URGENT — épreuve avant 16 h",
+      "kind": "vote",
+      "ref": "mail:07",
+      "note": "≈ 45 s de lecture et de vote, 15 s pour clôturer et passer au suivant."
+    },
+    {
+      "id": "mail_08",
+      "time": "00:43",
+      "title": "Mail 08 — Visite de mercredi",
+      "kind": "vote",
+      "ref": "mail:08",
+      "note": "≈ 45 s de lecture et de vote, 15 s pour clôturer et passer au suivant."
+    },
+    {
+      "id": "mail_09",
+      "time": "00:44",
+      "title": "Mail 09 — Visite de mercredi annulée",
+      "kind": "vote",
+      "ref": "mail:09",
+      "note": "≈ 45 s de lecture et de vote, 15 s pour clôturer et passer au suivant."
+    },
+    {
+      "id": "mail_10",
+      "time": "00:45",
+      "title": "Mail 10 — Badge visiteur prêt",
+      "kind": "vote",
+      "ref": "mail:10",
+      "note": "Dernier mail. Clôturer puis passer à la correction (00:46)."
+    },
+    {
+      "id": "quiz_correction",
+      "time": "00:46",
+      "title": "Correction collective des dix mails",
+      "kind": "quiz_reveal",
+      "note": "00:46 vue d’ensemble · 00:47 paire 03/04 · 00:48:30 paire 08/09. Laurent : un message jugé fiable dans le jeu n’autorise pas à lui seul une action sensible."
+    },
+    {
+      "id": "pwd_intro",
+      "time": "00:50",
+      "title": "J−60 — mots de passe : présentation",
+      "kind": "message",
+      "phoneTitle": "Mots de passe",
+      "phoneLines": [
+        "Ne saisissez jamais votre mot de passe. Nous parlons uniquement de vos habitudes."
+      ],
+      "screenTitle": "Mots de passe",
+      "screenLines": [
+        "Ne saisissez jamais votre mot de passe.",
+        "Nous parlons uniquement de vos habitudes."
+      ],
+      "note": "Louis présente la situation."
+    },
+    {
+      "id": "pwd_q1",
+      "time": "00:51",
+      "title": "Sondage 1 — format",
+      "kind": "vote",
+      "ref": "poll:pwd_format"
+    },
+    {
+      "id": "pwd_q2",
+      "time": "00:52",
+      "title": "Sondage 2 — stockage",
+      "kind": "vote",
+      "ref": "poll:pwd_storage"
+    },
+    {
+      "id": "pwd_q3",
+      "time": "00:53",
+      "title": "Sondage 3 — réutilisation",
+      "kind": "vote",
+      "ref": "poll:pwd_reuse"
+    },
+    {
+      "id": "pwd_r1",
+      "time": "00:54",
+      "title": "Résultats — format",
+      "kind": "poll_results",
+      "ref": "pwd_format",
+      "note": "Laurent commente. Aucun score, aucune bonne réponse."
+    },
+    {
+      "id": "pwd_r2",
+      "time": "00:55",
+      "title": "Résultats — stockage",
+      "kind": "poll_results",
+      "ref": "pwd_storage"
+    },
+    {
+      "id": "pwd_r3",
+      "time": "00:56",
+      "title": "Résultats — réutilisation",
+      "kind": "poll_results",
+      "ref": "pwd_reuse"
+    },
+    {
+      "id": "pwd_gestes",
+      "time": "00:58",
+      "title": "Les trois gestes",
+      "kind": "message",
+      "show": "gestures",
+      "phoneTitle": "Trois gestes",
+      "screenTitle": "Trois gestes"
+    },
+    {
+      "id": "rib_intro",
+      "time": "01:00",
+      "title": "J−7 — voix de référence puis appel",
+      "kind": "scene",
+      "screenMode": "black",
+      "cue": "Diffuser la voix de référence du cabinet, puis l’appel."
+    },
+    {
+      "id": "rib_vote1",
+      "time": "01:05",
+      "title": "Vote RIB — premier tour",
+      "kind": "vote",
+      "ref": "poll:rib_1",
+      "note": "Ne montrer ni bonne réponse ni répartition. Clôturer avant le deuxième film."
+    },
+    {
+      "id": "rib_film2",
+      "time": "01:08",
+      "title": "Deuxième film — le hacker",
+      "kind": "scene",
+      "screenMode": "black",
+      "cue": "Lancer le deuxième film. Téléphones en mode scène."
+    },
+    {
+      "id": "rib_vote2",
+      "time": "01:11",
+      "title": "Vote RIB — deuxième tour",
+      "kind": "vote",
+      "ref": "poll:rib_2",
+      "note": "Mêmes choix, tous désélectionnés. Les réponses du premier tour restent intactes."
+    },
+    {
+      "id": "rib_comparatif",
+      "time": "01:15",
+      "title": "Comparatif avant / après",
+      "kind": "rib_compare",
+      "note": "Laurent fait jouer le rappel du cabinet."
+    },
+    {
+      "id": "jour_j",
+      "time": "01:20",
+      "title": "Jour J — faux technicien, panne, blocage",
+      "kind": "scene",
+      "screenMode": "black",
+      "cue": "Image figée de 17 h 42 puis vidéo des dossiers et du blocage, depuis le poste de salle. Téléphones en attente neutre."
+    },
+    {
+      "id": "frise",
+      "time": "01:45",
+      "title": "Reconstitution — frise des cinq décisions",
+      "kind": "timeline",
+      "note": "Déployer une étape à la fois avec « Étape suivante de la frise »."
+    },
+    {
+      "id": "fiche",
+      "time": "01:50",
+      "title": "Carte « Mon premier geste »",
+      "kind": "card",
+      "screenTitle": "Mon premier geste",
+      "screenLines": [
+        "Sur votre téléphone, choisissez une action au travail et une action chez vous.",
+        "Rien n’est envoyé : la fiche reste sur votre appareil."
+      ]
+    },
+    {
+      "id": "contact",
+      "time": "01:55",
+      "title": "Contact de signalement et questions",
+      "kind": "contact"
+    },
+    {
+      "id": "fin",
+      "time": "02:00",
+      "title": "Fin — remerciements",
+      "kind": "end"
+    }
+  ]
+}

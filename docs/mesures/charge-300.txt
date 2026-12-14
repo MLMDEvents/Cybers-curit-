@@ -1,0 +1,10 @@
+Essai de charge — 300 participants simulés (2026-12-14T15:00:26.802Z)
+Machine : Intel(R) Xeon(R) Processor @ 2.10GHz × 4, Node v22.23.5, linux
+Entrée de 300 navigateurs (jeton + connexion + instantané) : 468 ms au total
+Diffusion d'un nouveau mail à tous les téléphones (commande régie → 300 instantanés reçus) : médiane 45.3 ms · p95 51.9 ms · max 51.9 ms
+Accusé de vote serveur (3900 votes) : médiane 32.7 ms · p95 75.7 ms · max 92.2 ms
+Votes sans accusé (perdus) : 0 · refus : 0
+Votes comptés par mail (attendu 300 chacun) : 300, 300, 300, 300, 300, 300, 300, 300, 300, 300
+Révélation : 300 copies personnelles reçues en 62 ms ; scores incorrects : 0
+Mémoire du serveur (RSS) : 85 Mo avant le quiz, 154 Mo après
+RÉSULTAT : OK

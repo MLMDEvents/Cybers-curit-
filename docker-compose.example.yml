@@ -1,0 +1,17 @@
+# Exemple pour un serveur privé (VPS) avec Caddy qui fournit le HTTPS automatiquement.
+# Remplacer conference.votre-domaine.fr, puis : docker compose -f docker-compose.example.yml up -d --build
+services:
+  app:
+    build: .
+    env_file: .env
+    volumes: [ "esv-data:/data" ]
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    ports: [ "80:80", "443:443" ]
+    command: caddy reverse-proxy --from conference.votre-domaine.fr --to app:3000
+    volumes: [ "caddy-data:/data" ]
+    restart: unless-stopped
+volumes:
+  esv-data:
+  caddy-data:
