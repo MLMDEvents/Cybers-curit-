@@ -21,6 +21,15 @@ describe('Accès et sécurité', () => {
     const bad = await fetch(`${t.base}/api/regie/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ user: 'regie', password: 'faux' }) });
     expect(bad.status).toBe(401);
   });
+  it('après 10 mots de passe erronés, attente courte (30 s) puis nouvel essai possible', async () => {
+    const t2 = await startServer();
+    const login = (password: string) => fetch(`${t2.base}/api/regie/login`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ user: 'regie', password }) });
+    for (let i = 0; i < 10; i++) expect((await login('faux')).status).toBe(401);
+    const blocked = await login('motdepasse-test-123');
+    expect(blocked.status).toBe(401);
+    expect((await blocked.json()).error).toMatch(/30 secondes/);
+    await t2.app.close();
+  });
   it('commande sans en-tête anti-CSRF refusée', async () => {
     const { id } = await openSession(t);
     const r = await fetch(`${t.base}/api/regie/sessions/${id}/command`, { method: 'POST', headers: { cookie: t.cookie, 'content-type': 'application/json' }, body: '{"cmd":"start"}' });

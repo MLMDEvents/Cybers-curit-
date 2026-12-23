@@ -25,27 +25,32 @@ export function parseCookies(header: string | undefined): Record<string, string>
   return out;
 }
 
-/** Limiteur simple des tentatives de connexion (par adresse IP). */
-const attempts = new Map<string, { n: number; until: number }>();
-export function loginAllowed(ip: string): boolean {
-  const a = attempts.get(ip);
-  if (!a || a.until < Date.now()) return true;
-  return a.n < 10;
-}
-function noteFailure(ip: string) {
-  const a = attempts.get(ip);
-  if (!a || a.until < Date.now()) attempts.set(ip, { n: 1, until: Date.now() + 15 * 60 * 1000 });
-  else a.n++;
-}
-
+/** Limiteur simple des tentatives de connexion (par adresse IP) : après 10 échecs, attente de LOGIN_LOCK_SECONDS (30 s par défaut). */
+export const LOCK_MS = Math.max(1, Number(process.env.LOGIN_LOCK_SECONDS || 30)) * 1000;
 export class RegieAuth {
+  // Compteur d'échecs propre à cette instance du serveur (remis à zéro à chaque redémarrage).
+  private attempts = new Map<string, { n: number; until: number }>();
+
+  loginAllowed(ip: string): boolean {
+    const a = this.attempts.get(ip);
+    return !a || a.until < Date.now() || a.n < 10;
+  }
+
+  private noteFailure(ip: string) {
+    const now = Date.now();
+    const a = this.attempts.get(ip);
+    if (!a || a.until < now) { this.attempts.set(ip, { n: 1, until: now + LOCK_MS }); return; }
+    a.n++;
+    if (a.n >= 10) a.until = now + LOCK_MS; // blocage de 30 s à partir du 10e échec
+  }
+
   constructor(private db: DB, private cfg: Config) {}
 
   login(user: string, password: string, ip: string): string | null {
-    if (!loginAllowed(ip)) return null;
+    if (!this.loginAllowed(ip)) return null;
     const ok = safeEqual(String(user), this.cfg.regieUser) && safeEqual(String(password), this.cfg.regiePassword);
-    if (!ok) { noteFailure(ip); return null; }
-    attempts.delete(ip);
+    if (!ok) { this.noteFailure(ip); return null; }
+    this.attempts.delete(ip);
     const token = randomToken();
     const now = Date.now();
     this.db.prepare('DELETE FROM admin_sessions WHERE expires_at < ?').run(now);

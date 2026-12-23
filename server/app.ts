@@ -98,7 +98,7 @@ export function createApp(cfg: Config, opts: { dbFile?: string; clientDir?: stri
   // ---------- Régie ----------
   app.post('/api/regie/login', wrap((req, res) => {
     const token = auth.login(String(req.body?.user ?? ''), String(req.body?.password ?? ''), req.ip ?? '');
-    if (!token) return res.status(401).json({ error: 'Identifiants refusés (ou trop de tentatives, réessayez dans 15 minutes).' });
+    if (!token) return res.status(401).json({ error: 'Identifiants refusés (ou trop de tentatives, réessayez dans 30 secondes).' });
     res.setHeader('Set-Cookie', auth.cookie(token));
     res.json({ ok: true });
   }));
